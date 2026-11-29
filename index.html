@@ -413,6 +413,28 @@ h2{font-size:clamp(48px,5vw,69px);}
 </style>
 <style id="mobile-brand-size">
 @media(max-width:800px){.topbar .logo{font-size:23px;}}
+
+/* Restore previous desktop editorial text sizes; mobile unchanged. */
+@media (min-width:721px){
+ .intro-columns,.books-info{font-size:28px;}
+ .lead{font-size:clamp(30px,3vw,38px);}
+ .origin-band .origin-band-inner p{font-size:28px!important;}
+}
+@media (min-width:721px) and (max-width:1000px){
+ .lead{font-size:clamp(30px,3.5vw,38px);}
+}
+
+/* Match the blue editorial section to the main body typography. */
+.origin-band .origin-band-inner p {
+ font-family:'EB Garamond',Georgia,serif!important;
+ font-style:normal!important;
+ font-weight:400!important;
+ font-size:28px!important;
+ line-height:1.48!important;
+}
+@media(max-width:720px){
+ .origin-band .origin-band-inner p{font-size:28px!important;line-height:1.5!important;}
+}
 </style>
 </head>
 <body>
