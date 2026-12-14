@@ -101,6 +101,18 @@ body {font-size:24px;}
   .book-author,.book small {font-size:18px;}
   .origin-band .origin-band-inner p {font-size:24px!important;}
 }
+
+/* Book page metadata: revised text blocks, based on v11. */
+#book-enlivenment .book-detail-author { display:none; }
+#book-enlivenment .book-detail-meta h1 { margin-bottom:18px; }
+#book-enlivenment .publication-data { display:flex; flex-direction:column; gap:18px; }
+#book-enlivenment .publication-data > p,
+#book-enlivenment .publication-original p { margin:0; }
+#book-enlivenment .publication-data > p,
+#book-enlivenment .publication-original p { font:500 17px/1.65 'Manrope',system-ui,sans-serif; color:#002FA7; }
+#book-enlivenment .publication-original { display:flex; flex-direction:column; gap:8px; }
+#book-enlivenment .publication-original h2 { margin:0; font:700 18px/1.5 'Manrope',system-ui,sans-serif; color:#002FA7; }
+#book-enlivenment .publication-data a { color:#002FA7; }
 </style>
 <style>
 /* Enlivenment — agreed final typography and layout */
@@ -338,7 +350,7 @@ body {font-family:'EB Garamond',Georgia,serif;font-size:28px;line-height:1.48;}
 .mobile-menu-toggle {display:none;align-items:center;gap:8px;cursor:pointer;border:0;background:transparent;color:#27332d;font:600 15px/1.4 'Manrope',sans-serif;padding:10px 0;}
 .mobile-menu-toggle:focus-visible {outline:3px solid #002FA7;outline-offset:3px;}
 .menu-chevron {display:inline-block;font-size:21px;line-height:0.8;transition:transform .18s ease;}
-.mobile-menu-toggle[aria-expanded="true"] .menu-chevron {transform:rotate(180deg);}
+.mobile-menu-toggle[aria-expanded="true"] .menu-chevron {transform:rotate(-90deg);}
 @media(max-width:1200px) and (min-width:801px){.home-title{font-size:80px!important;}}
 @media(max-width:800px){
  .topbar{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:14px 22px!important;flex-wrap:wrap!important;}
@@ -358,7 +370,7 @@ body {font-family:'EB Garamond',Georgia,serif;font-size:28px;line-height:1.48;}
 .mobile-menu-toggle {align-items:center!important;gap:9px!important;line-height:1.3!important;}
 .menu-chevron {display:inline-flex!important;align-items:center;justify-content:center;width:20px;height:20px;line-height:1!important;vertical-align:middle;transform-origin:center;}
 .menu-chevron svg {display:block;width:20px;height:20px;flex:none;}
-.mobile-menu-toggle[aria-expanded="true"] .menu-chevron {transform:rotate(180deg);}
+.mobile-menu-toggle[aria-expanded="true"] .menu-chevron {transform:rotate(-90deg);}
 @media(max-width:1200px) and (min-width:801px){.home-title{font-size:96px!important;}}
 @media(max-width:800px){.home-title{font-size:72px!important;}}
 @media(max-width:540px){.home-title{font-size:clamp(52px,11vw,60px)!important;}}
@@ -376,7 +388,7 @@ body {font-family:'EB Garamond',Georgia,serif;font-size:28px;line-height:1.48;}
 .topbar a.logo:focus-visible { outline: 3px solid #002FA7; outline-offset: 3px; }
 .pub { position: relative; }
 .pub a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; cursor: pointer; z-index: 1; }
-.pub:focus-within { outline: 2px solid #002FA7; outline-offset: 3px; }
+/* Card click/focus does not add an outer frame; keyboard focus remains visible on the link itself. */
 
 /* Larger responsive typography — November 27, 2026 */
 body,.intro-columns,.books-info{font-size:32px;}
@@ -459,6 +471,400 @@ h2{font-size:clamp(48px,5vw,69px);}
 <style id="thought-book-bilingual">
 .thought-language{font:400 16px/1.5 'Manrope',sans-serif;color:#647068;margin:8px 0 4px;}
 </style>
+
+<style id="book-detail-page">
+.book-detail-link{display:block;color:inherit;text-decoration:none}.book-detail-link:hover h3{text-decoration:underline;text-decoration-color:#002FA7;text-underline-offset:4px}.book h3 a{color:inherit;text-decoration:none}.book h3 a:hover{color:#002FA7}
+.book-breadcrumb{font-size:13px;color:#647068;margin:0 0 34px}.book-breadcrumb a{color:inherit;text-decoration:none}.book-breadcrumb a:hover{color:#002FA7}
+.book-detail-layout{display:grid;grid-template-columns:minmax(210px,30%) minmax(0,1fr);gap:clamp(35px,7vw,100px);align-items:start;max-width:1000px}.book-detail-cover{max-width:330px;margin:0 auto;width:100%}.book-detail-cover img{display:block;width:100%;height:auto;box-shadow:0 8px 26px #00000012}.book-detail-files{display:grid;gap:14px;margin-top:24px}.book-detail-files a{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-size:15px;border-bottom:1px solid var(--line);padding:0 0 12px}.book-detail-files a:hover{color:#002FA7}.file-icon{font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;padding:3px 4px;line-height:1.2}.book-detail-meta h1{color:#002FA7;font-size:clamp(36px,4.2vw,58px);margin:0 0 12px;line-height:1.08;letter-spacing:-.04em}.book-detail-author{font-size:20px;margin:0 0 30px}.publication-data{margin:0;display:grid;gap:22px}.publication-data div{display:grid;grid-template-columns:145px minmax(0,1fr);gap:20px}.publication-data dt{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#647068}.publication-data dd{margin:0;font-size:15px;line-height:1.65}.book-essay-section{margin-top:90px;max-width:850px}.book-essay-tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:34px}.book-essay-tabs button{font:inherit;font-size:15px;background:none;border:0;border-bottom:2px solid transparent;padding:0 0 13px;color:#647068;cursor:pointer}.book-essay-tabs button.active{color:#002FA7;border-bottom-color:#002FA7}.book-essay h2{margin:0 0 20px;font-size:30px}.book-essay{font-family:'EB Garamond',Georgia,serif;font-size:23px;line-height:1.65}.book-essay p{margin:0 0 1em}.book-essay[hidden]{display:none}
+@media(max-width:720px){.book-detail-layout{grid-template-columns:1fr;gap:35px}.book-detail-cover{max-width:260px;margin:0}.book-detail-meta h1{font-size:39px}.book-detail-author{font-size:18px;margin-bottom:24px}.publication-data div{grid-template-columns:1fr;gap:4px}.book-essay-section{margin-top:60px}.book-essay{font-size:21px}.book-essay-tabs{gap:22px}}
+</style>
+
+
+
+<style id="book-detail-site-style-fix">
+/* Keep the individual book page within Enlivenment's existing visual system. */
+#book-enlivenment, #book-enlivenment * { box-sizing:border-box; }
+#book-enlivenment .book-breadcrumb {font:500 15px/1.5 'Manrope',system-ui,sans-serif;color:#555;margin:0 0 38px;}
+#book-enlivenment .book-breadcrumb a {color:#002FA7;text-decoration:none;}
+#book-enlivenment .book-detail-layout {max-width:1100px;grid-template-columns:minmax(220px,32%) minmax(0,1fr);gap:clamp(38px,6vw,88px);}
+#book-enlivenment .book-detail-cover img {box-shadow:0 4px 14px #00000017;}
+#book-enlivenment .book-detail-files {display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:22px;}
+#book-enlivenment .book-detail-files a {display:inline-flex;align-items:center;gap:6px;border:0;padding:0;color:#002FA7;font:500 19px/1.5 'Manrope',system-ui,sans-serif;text-decoration:none;}
+#book-enlivenment .book-detail-files a:hover {text-decoration:underline;text-underline-offset:4px;}
+#book-enlivenment .book-detail-files svg {width:20px;height:20px;flex:none;stroke-width:1.9;}
+#book-enlivenment .book-detail-meta h1 {font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:#002FA7;font-size:clamp(54px,6vw,82px);line-height:1.02;letter-spacing:-.025em;margin:0 0 8px;}
+#book-enlivenment .book-detail-author {font:400 25px/1.45 'EB Garamond',Georgia,serif;margin:0 0 34px;}
+#book-enlivenment .publication-data {gap:18px;}
+#book-enlivenment .publication-data div {grid-template-columns:minmax(145px,25%) minmax(0,1fr);gap:18px;}
+#book-enlivenment .publication-data dt {font:500 13px/1.5 'Manrope',system-ui,sans-serif;letter-spacing:.025em;color:#555;}
+#book-enlivenment .publication-data dd {font:400 16px/1.65 'Manrope',system-ui,sans-serif;color:#171717;}
+#book-enlivenment .book-detail-author {font:400 17px/1.55 'Manrope',system-ui,sans-serif;}
+#book-enlivenment .publication-data dd em {font-style:italic;}
+#book-enlivenment .publication-data dd a {color:#002FA7;text-decoration:underline;text-underline-offset:3px;}
+#book-enlivenment .book-essay-tabs {border-bottom:0;}
+#book-enlivenment .book-essay-tabs button {font-weight:500;}
+#book-enlivenment .book-essay-tabs button.active {font-weight:500;}
+#book-enlivenment .book-essay-section {max-width:1000px;margin-top:88px;}
+#book-enlivenment .book-essay-tabs {display:flex;align-items:stretch;gap:clamp(20px,4vw,52px);width:max-content;max-width:100%;border:0;margin:0 0 32px;padding:0;}
+#book-enlivenment .book-essay-tabs button {position:relative;border:0;border-bottom:3px solid transparent;padding:9px 0 14px;background:transparent;color:#171717;font:500 clamp(18px,1.65vw,23px)/1.4 'Manrope',system-ui,sans-serif;white-space:nowrap;cursor:pointer;}
+#book-enlivenment .book-essay-tabs button.active {color:#002FA7;border-bottom-color:#002FA7;font-weight:650;}
+#book-enlivenment .book-essay-tabs button:focus-visible {outline:3px solid #002FA7;outline-offset:4px;}
+#book-enlivenment .book-essay {font:400 24px/1.58 'EB Garamond',Georgia,serif;color:#171717;}
+#book-enlivenment .book-essay h2 {font:italic 500 clamp(38px,4vw,52px)/1.1 'Cormorant Garamond',Georgia,serif;color:#171717;margin:0 0 22px;}
+/* The language control follows the restrained top-navigation typography. */
+.topbar .language-switch {font:500 15px/1.4 'Manrope',system-ui,sans-serif;gap:7px;margin-left:8px;}
+.topbar .language-switch button {font:inherit;padding:8px 1px;color:#171717;}
+.topbar .language-switch button[aria-pressed="true"] {color:#002FA7;font-weight:700;}
+@media(max-width:720px){
+ #book-enlivenment .book-detail-layout {grid-template-columns:1fr;gap:30px;}
+ #book-enlivenment .book-detail-cover {max-width:260px;margin:0;}
+ #book-enlivenment .book-detail-meta h1 {font-size:58px;}
+ #book-enlivenment .book-detail-author {font-size:22px;margin-bottom:26px;}
+ #book-enlivenment .publication-data div {grid-template-columns:1fr;gap:4px;}
+ #book-enlivenment .publication-data dd {font-size:21px;}
+ #book-enlivenment .book-essay-section {margin-top:62px;}
+ #book-enlivenment .book-essay {font-size:22px;}
+ #book-enlivenment .book-essay-tabs {gap:24px;}
+ #book-enlivenment .book-essay-tabs button {font-size:17px;white-space:normal;text-align:left;}
+ #book-enlivenment .book-detail-files a {font-size:17px;}
+ .topbar .language-switch {font-size:15px;margin-left:auto;margin-right:6px;}
+}
+
+/* Final book-page refinements */
+#book-enlivenment .book-breadcrumb {margin:0 0 38px;}
+#book-enlivenment .book-breadcrumb a {display:inline-flex;align-items:center;gap:9px;color:#002FA7;font:400 16px/1.5 'Manrope',system-ui,sans-serif;text-decoration:none;}
+#book-enlivenment .book-breadcrumb a:hover {text-decoration:underline;text-underline-offset:4px;}
+#book-enlivenment .book-breadcrumb svg {display:block;width:20px;height:20px;flex:none;}
+#book-enlivenment .book-detail-meta h1 {font-style:normal;}
+#book-enlivenment .book-detail-author {font:500 29px/1.3 'Cormorant Garamond',Georgia,serif;margin:0 0 34px;color:#171717;}
+#book-enlivenment .publication-data div {align-items:start;}
+#book-enlivenment .publication-data dt {font:500 14px/1.65 'Manrope',system-ui,sans-serif;}
+#book-enlivenment .publication-data dd {font:400 18px/1.65 'Manrope',system-ui,sans-serif;}
+#book-enlivenment .publication-data div:nth-child(3) dd,
+#book-enlivenment .publication-data div:nth-child(5) dd {font-size:16px;}
+#book-enlivenment .publication-data dd em {font-style:normal;}
+#book-enlivenment .book-essay-tabs button,
+#book-enlivenment .book-essay-tabs button.active {font-family:'Manrope',system-ui,sans-serif;font-weight:400;}
+@media(max-width:720px){
+ #book-enlivenment .book-detail-author {font-size:27px;margin-bottom:26px;}
+ #book-enlivenment .publication-data dd {font-size:18px;}
+ #book-enlivenment .publication-data div:nth-child(3) dd,
+ #book-enlivenment .publication-data div:nth-child(5) dd {font-size:16px;}
+}
+
+/* Book detail page: typography and interaction refinements */
+#book-enlivenment a:hover,
+#book-enlivenment a:focus-visible { text-decoration:none !important; }
+#book-enlivenment .book-detail-meta h1 {
+  font-style:italic;
+}
+#book-enlivenment .book-detail-author {
+  font-style:italic;
+}
+#book-enlivenment .publication-data dd {
+  font:400 16px/1.65 'Manrope',system-ui,sans-serif;
+}
+#book-enlivenment .publication-data dd a { text-decoration:underline; }
+#book-enlivenment .publication-data dd a:hover,
+#book-enlivenment .publication-data dd a:focus-visible { text-decoration:none !important; }
+@media(max-width:720px) {
+  #book-enlivenment .publication-data dd { font-size:15px; line-height:1.6; }
+}
+/* Publication information uses the Enlivenment blue throughout. */
+#book-enlivenment .publication-data dt,
+#book-enlivenment .publication-data dd,
+#book-enlivenment .publication-data dd a {
+  color: #002FA7;
+}
+/* Requested typography adjustments based on v8 only. */
+#book-enlivenment .book-detail-author {
+  font-family:'Manrope',system-ui,sans-serif;
+  color:#002FA7;
+}
+#book-enlivenment .publication-data dd,
+#book-enlivenment .publication-data dd a {
+  font-weight:500;
+}
+</style>
+
+<style id="book-breadcrumb-arrow-size-fix">
+/* Match the back arrow's visual size to the PDF and Original link arrows. */
+#book-enlivenment .book-breadcrumb svg {width:16px;height:16px;stroke-width:1.9;}
+</style>
+
+<style id="final-library-link-and-language-size-fix">
+/* The back-to-library link uses the same typography and icon dimensions as PDF / Original. */
+#book-enlivenment .book-breadcrumb a {
+  font:500 19px/1.5 'Manrope',system-ui,sans-serif;
+  gap:6px;
+}
+#book-enlivenment .book-breadcrumb svg {width:20px;height:20px;stroke-width:1.9;}
+/* Match BЕЛ / ENG to the main navigation links. */
+.topbar .language-switch {font:400 17px/1.4 'Manrope',system-ui,sans-serif;gap:7px;margin-left:8px;}
+.topbar .language-switch button {font:inherit;padding:8px 1px;color:#171717;}
+.topbar .language-switch button[aria-pressed="true"] {color:#002FA7;font-weight:400;}
+@media(max-width:800px){
+  #book-enlivenment .book-breadcrumb a {font-size:17px;}
+  #book-enlivenment .book-breadcrumb svg {width:20px;height:20px;}
+  .topbar .language-switch {font-size:18px;margin-left:auto;margin-right:6px;}
+}
+</style>
+
+<style id="book-detail-requested-metadata">
+/* Book title and publication metadata */
+#book-enlivenment .book-detail-meta h1 {
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(48px,5.4vw,72px);
+  line-height:1.05;
+  letter-spacing:0;
+  margin:0 0 24px;
+}
+#book-enlivenment .publication-data > p,
+#book-enlivenment .publication-original p {
+  font-family:'Manrope',system-ui,sans-serif;
+}
+#book-enlivenment .publication-data > .book-detail-title {
+  font:500 17px/1.65 'Manrope',system-ui,sans-serif;
+  color:#002FA7;
+}
+#book-enlivenment .publication-original h2 {
+  font:500 clamp(18px,1.35vw,19px)/1.5 'Manrope',system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  color:#002FA7;
+}
+@media(max-width:720px) {
+  #book-enlivenment .book-detail-meta h1 {font-size:48px;line-height:1.05;margin-bottom:20px;}
+  #book-enlivenment .publication-data > .book-detail-title {font-size:17px;line-height:1.65;}
+  #book-enlivenment .publication-original h2 {font-size:16px;line-height:1.5;}
+}
+</style>
+
+
+<style id="book-metadata-spacing-fix">
+/* Remove unintended gaps between consecutive bibliographic lines. */
+#book-enlivenment .publication-data {
+  gap: 0;
+}
+#book-enlivenment .publication-data > .book-detail-title,
+#book-enlivenment .publication-data > p:nth-of-type(2),
+#book-enlivenment .publication-data > p:nth-of-type(3) {
+  margin: 0;
+}
+/* Keep only the deliberate paragraph breaks between information groups. */
+#book-enlivenment .publication-data > p:nth-of-type(4) {
+  margin: 18px 0 0;
+}
+#book-enlivenment .publication-data > .publication-original {
+  margin-top: 18px;
+  gap: 0;
+}
+#book-enlivenment .publication-data > .publication-original h2 {
+  margin: 0;
+}
+#book-enlivenment .publication-data > p:last-child {
+  margin-top: 18px;
+}
+</style>
+
+<style id="homepage-editorial-refinement">
+/* Keep the logo's navigation slot, but leave it visually empty on the homepage. */
+body:has(#home.active) .topbar .logo{visibility:hidden}
+/* The logo remains present on other pages, with a lighter Manrope weight. */
+.topbar .logo{font-family:'Manrope',system-ui,sans-serif!important;font-weight:600!important}
+#home .intro-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-count:initial;column-gap:clamp(30px,4vw,72px);align-items:start}
+#home .intro-columns p{break-inside:auto}
+@media(max-width:800px){#home .intro-columns{grid-template-columns:1fr;gap:18px}}
+</style>
+
+<style id="book-detail-tabs-metadata-update">
+#book-enlivenment .book-detail-meta .book-essay-section{max-width:none;margin:18px 0 0;}
+#book-enlivenment .book-detail-meta .book-essay-tabs{gap:clamp(14px,2.4vw,32px);margin-bottom:26px;}
+#book-enlivenment .book-detail-meta .book-essay-tabs button{font-size:clamp(15px,1.3vw,19px);white-space:normal;text-align:left;}
+#book-enlivenment .book-detail-meta .book-essay-tabs button span{font-size:.78em;color:inherit;white-space:nowrap;}
+#book-enlivenment .book-detail-meta .book-essay{font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.65;color:#171717;}
+#book-enlivenment .book-detail-meta .publication-data{display:flex;flex-direction:column;gap:0;margin:0;}
+#book-enlivenment .book-detail-meta .publication-data > p,
+#book-enlivenment .book-detail-meta .publication-original p{font:400 16px/1.65 'Manrope',system-ui,sans-serif;color:#171717;}
+#book-enlivenment .book-detail-meta .publication-data > .book-detail-title{font:500 17px/1.65 'Manrope',system-ui,sans-serif;color:#171717;}
+#book-enlivenment .book-detail-meta .publication-original h2{font:500 16px/1.5 'Manrope',system-ui,sans-serif;color:#171717;text-transform:uppercase;letter-spacing:.04em;margin:0;}
+#book-enlivenment .book-detail-meta .publication-data a{color:#171717;}
+#book-enlivenment .book-detail-meta .publication-data > p:nth-of-type(4),
+#book-enlivenment .book-detail-meta .publication-data > .publication-original,
+#book-enlivenment .book-detail-meta .publication-data > p:last-child{margin-top:16px;}
+#book-enlivenment .book-detail-meta .publication-panel[hidden]{display:none;}
+@media(max-width:720px){
+ #book-enlivenment .book-detail-meta .book-essay-tabs{gap:16px;flex-wrap:wrap;}
+ #book-enlivenment .book-detail-meta .book-essay-tabs button{font-size:16px;}
+ #book-enlivenment .book-detail-meta .book-essay-tabs button span{white-space:normal;}
+ #book-enlivenment .book-detail-meta .book-essay{font-size:16px;}
+}
+</style>
+
+<style id="book-detail-tab-label-typography-final">
+#book-enlivenment .book-detail-meta .book-essay-tabs button,
+#book-enlivenment .book-detail-meta .book-essay-tabs button.active {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: clamp(18px, 1.65vw, 23px);
+  font-weight: 400;
+}
+@media (max-width: 720px) {
+  #book-enlivenment .book-detail-meta .book-essay-tabs button,
+  #book-enlivenment .book-detail-meta .book-essay-tabs button.active { font-size: 17px; font-weight: 400; }
+}
+</style>
+
+<style id="publication-panel-color-only">
+#book-enlivenment .book-detail-meta .publication-panel .publication-data,
+#book-enlivenment .book-detail-meta .publication-panel .publication-data p,
+#book-enlivenment .book-detail-meta .publication-panel .publication-data h2,
+#book-enlivenment .book-detail-meta .publication-panel .publication-data strong { color: #171717; }
+#book-enlivenment .book-detail-meta .publication-panel .publication-data a,
+#book-enlivenment .book-detail-meta .publication-panel .publication-data a:visited { color: #002FA7; }
+</style>
+
+
+<style id="book-layout-and-reading-type-final">
+/* Reading typography: Cormorant Garamond Italic remains reserved for headings. */
+body,
+#home .lead,
+#home .intro-columns,
+#home .origin-band .origin-band-inner p,
+#home .pub p,
+#books .lead,
+#books .books-info,
+#book-enlivenment .book-essay,
+#book-enlivenment .publication-data > p,
+#book-enlivenment .publication-original p {
+  font-family:'EB Garamond',Georgia,serif !important;
+}
+
+/* Desktop book page: 40% cover / 60% reading column. */
+#book-enlivenment .book-detail-layout {
+  display:grid !important;
+  grid-template-columns:minmax(0,1.8fr) minmax(0,3.2fr) !important;
+  grid-template-rows:auto 1fr;
+  grid-template-areas:
+    "cover meta"
+    "cover essay";
+  column-gap:0 !important;
+  row-gap:0 !important;
+  align-items:start !important;
+  max-width:1300px !important;
+}
+#book-enlivenment .book-detail-cover {
+  grid-area:cover;
+  position:sticky;
+  top:100px;
+  align-self:start;
+  height:max-content;
+  grid-row:1 / span 2;
+  width:100%;
+  max-width:none !important;
+  min-width:0;
+  margin:0 !important;
+  padding:0 clamp(28px,4vw,62px) 0 0;
+  border-right:1px solid #002FA7;
+}
+#book-enlivenment .book-breadcrumb {
+  margin:0 0 32px !important;
+}
+#book-enlivenment .book-detail-cover img {
+  display:block;
+  width:100%;
+  max-width:300px;
+  height:auto;
+  margin:0;
+  box-shadow:0 4px 14px #00000017;
+}
+#book-enlivenment .book-detail-files {
+  margin-top:22px !important;
+}
+#book-enlivenment .book-detail-meta {
+  grid-area:meta;
+  min-width:0;
+  padding-left:clamp(28px,4vw,62px);
+}
+#book-enlivenment .book-detail-meta h1 {
+  margin:0 0 12px !important;
+}
+#book-enlivenment .book-detail-author {
+  display:block !important;
+  margin:0 !important;
+  color:#171717 !important;
+  font:600 24px/1.35 'EB Garamond',Georgia,serif !important;
+  font-style:normal !important;
+}
+#book-enlivenment .book-essay-section {
+  grid-area:essay;
+  min-width:0;
+  max-width:none !important;
+  margin:22px 0 0 !important;
+  padding-left:clamp(28px,4vw,62px);
+}
+#book-enlivenment .book-essay {
+  font:400 24px/1.58 'EB Garamond',Georgia,serif !important;
+  color:#171717;
+}
+#book-enlivenment .publication-data > p,
+#book-enlivenment .publication-original p {
+  font:400 20px/1.55 'EB Garamond',Georgia,serif !important;
+  color:#171717;
+}
+
+/* On narrow screens, restore normal document flow and the requested reading order. */
+@media(max-width:800px) {
+  #book-enlivenment .book-detail-layout {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto auto auto;
+    grid-template-areas:
+      "meta"
+      "cover"
+      "essay";
+    row-gap:28px !important;
+    max-width:680px !important;
+  }
+  #book-enlivenment .book-detail-meta {
+    padding-left:0;
+  }
+  #book-enlivenment .book-detail-meta h1 {
+    font-size:48px !important;
+    line-height:1.05;
+    margin-bottom:10px !important;
+  }
+  #book-enlivenment .book-detail-author {
+    font-size:22px !important;
+  }
+  #book-enlivenment .book-detail-cover {
+    position:static;
+    grid-row:auto;
+    padding:0;
+    border-right:0;
+    width:100%;
+  }
+  #book-enlivenment .book-breadcrumb {
+    margin-bottom:24px !important;
+  }
+  #book-enlivenment .book-detail-cover img {
+    max-width:260px;
+    margin:0;
+  }
+  #book-enlivenment .book-essay-section {
+    margin:0 !important;
+    padding-left:0;
+  }
+  #book-enlivenment .book-essay {
+    font-size:22px !important;
+  }
+  #book-enlivenment .publication-data > p,
+  #book-enlivenment .publication-original p {
+    font-size:19px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar" role="banner"><a class="logo" data-page="home" href="#home" aria-label="Enlivenment — галоўная старонка">Enlivenment</a><button aria-controls="primary-navigation" aria-expanded="false" class="mobile-menu-toggle" type="button">Меню <span aria-hidden="true" class="menu-chevron"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></span></button>
@@ -466,21 +872,45 @@ h2{font-size:clamp(48px,5vw,69px);}
 <main>
 <section class="page active" id="home">
 <h1 class="home-title">Enlivenment</h1>
-<p class="lead">Enlivenment — прастора для даследавання ідэй, якія дапамагаюць разумець складаны свет, адкрываць магчымасці для зменаў і асэнсоўваць магчымыя будучыні. У цэнтры ўвагі — мысленне сістэмамі (systems thinking), мысленне праз складанасць (complexity thinking), мысленне будучынямі (futures thinking), філасофія і сумежныя сферы.</p>
+<p class="lead">Enlivenment — прастора для даследавання ідэй, якія дапамагаюць разумець складаны свет, адкрываць магчымасці для зменаў і асэнсоўваць магчымыя будучыні.</p>
 <div class="intro-columns">
-<p>Ініцыятыва імкнецца рабіць веды і ідэі з гэтых сфер больш даступнымі для беларускамоўных чытачоў, адкрываць новыя перспектывы, а таксама спрыяць развіццю беларускай мовы як інструмента мыслення і пазнання.</p><p>Разам з тым мы хочам даследаваць беларускую інтэлектуальную спадчыну і адкрываць для сябе і іншых працы і ідэі беларускіх мысляроў у кантэксце шырэйшай гісторыі ідэй.</p></div>
-<aside aria-label="Паходжанне назвы Enlivenment" class="origin-band"><div class="origin-band-inner"><p>Назва <em>Enlivenment</em> («Ажыўленне») натхнёная аднайменным эсэ нямецкага філосафа Андрэаса Вебера, які бачыць у сучасных крызісах не толькі знешнія, матэрыяльныя, але і ўнутраныя, суб’ектыўныя вымярэнні. На яго думку, мы перажываем глыбейшы крызіс разумення жыцця — «магчыма, мы забыліся, што значыць быць жывымі» — і таму нам варта пераасэнсаваць жыццё і быццё жывым як фундаментальныя катэгорыі нашага мыслення і дзеянняў.</p><p>Сугучныя ідэі можна знайсці ў эсэ Ігната Канчэўскага (Абдзіраловіча) «Адвечным шляхам», дзе ён разважаў пра няспынную зменлівасць жыцця — «яно ліецца, як рака, зьмяняецца, як косы сонца ў каплях расы» — і сцвярджаў, што «жыцьцё кіруець формамі, а не наадварот». Патрэбная не мёртвая, застылая, а «ліючаяся форма», свабода і творчасць, каб жыццё магло «зіхацець нялічаным багацьцем фарбаў».</p></div></aside>
+<p>У цэнтры ўвагі — мысленне сістэмамі (systems thinking), мысленне праз складанасць (complexity thinking) і мысленне будучынямі (futures thinking), а таксама іх сувязі з філасофіяй і іншымі сумежнымі галінамі ведаў. Ініцыятыва імкнецца рабіць веды і ідэі з гэтых сфер больш даступнымі для беларускамоўных чытачоў, адкрываць новыя перспектывы, а таксама спрыяць развіццю беларускай мовы як інструмента мыслення і пазнання. Разам з тым мы імкнемся адкрываць для сябе і іншых беларускую думку і асэнсоўваць яе ў кантэксце сусветнай гісторыі ідэй.</p>
+</div>
+<aside aria-label="Паходжанне назвы Enlivenment" class="origin-band"><div class="origin-band-inner"><p>Назва <em>Enlivenment</em> («Ажыўленне») натхнёная аднайменным эсэ нямецкага філосафа Андрэаса Вебера, які бачыць у сучасных крызісах не толькі знешнія, матэрыяльныя, але і ўнутраныя, суб’ектыўныя вымярэнні. На яго думку, мы перажываем глыбейшы крызіс разумення жыцця — «магчыма, мы забыліся, што значыць быць жывымі» — і таму нам варта пераасэнсаваць жыццё і быццё жывым як фундаментальныя катэгорыі мыслення і дзеянняў.</p><p>Сугучныя ідэі можна знайсці ў эсэ Ігната Канчэўскага (Абдзіраловіча) «Адвечным шляхам», дзе ён разважаў пра няспынную зменлівасць жыцця — «яно ліецца, як рака, зьмяняецца, як косы сонца ў каплях расы» — і сцвярджаў, што «жыцьцё кіруець формамі, а не наадварот». Патрэбная не мёртвая, застылая, а «ліючаяся форма», свабода і творчасць, каб жыццё магло «зіхацець нялічаным багацьцем фарбаў».</p></div></aside>
 <div class="section publications-section"><h2>Публікацыі</h2><div class="pubs"><article class="pub"><h3>Бібліятэка</h3><p>Бібліятэка перакладаў кніг на беларускую мову і спіс выданняў, якія чакаюць перакладу.</p><a data-page="books" href="#books">Да бібліятэкі →</a></article><article class="pub"><h3>Артыкулы</h3><p>Публікацыя на Medium, якая аб'ядноўвае артыкулы і ідэі розных аўтараў, адкрываючы прастору для разнастайных поглядаў і перспектыў. Тут таксама з'яўляюцца выбраныя пераклады на беларускую мову.</p><a class="external-arrow" href="https://medium.com/enlivenment" rel="noopener noreferrer" target="_blank">Чытаць на Medium <span aria-hidden="true" class="shared-link-arrow">↗</span></a></article></div></div></section>
-<section class="page" id="books"><h1 class="books-title">Бібліятэка</h1><p class="lead">Кнігі ў беларускім перакладзе, даступныя для бясплатнага чытання, а таксама выданні, якія чакаюць перакладу.</p><div class="books-info intro-columns"><p>Тэксты перакладаюцца з дапамогай штучнага інтэлекту і праходзяць рэдактарскую праверку з увагай да дакладнасці перадачы сэнсу, тэрміналогіі і натуральнасці беларускай мовы.</p><p>Пераклады публікуюцца на ўмовах ліцэнзій Creative Commons, пазначаных для кожнага выдання.</p></div><div aria-label="Статус перакладу" class="switch" role="group"><button aria-pressed="true" class="active" data-view="translated">Перакладзеныя</button><button aria-pressed="false" data-view="waiting">Чакаюць перакладу</button></div>
+<section class="page" id="books"><h1 class="books-title">Бібліятэка</h1><p class="lead">Кнігі ў беларускім перакладзе, даступныя для бясплатнага чытання, а таксама выданні, якія чакаюць перакладу.</p><div class="books-info intro-columns"><p>Пераклады ствараюцца з дапамогай штучнага інтэлекту і праходзяць рэдактарскую праверку з увагай да дакладнасці перадачы сэнсу, тэрміналогіі і натуральнасці беларускай мовы. Выданні распаўсюджваюцца на ўмовах ліцэнзій Creative Commons, пазначаных для кожнага з іх.</p></div>
 <div class="books" id="translated">
-<article class="book"><div class="cover"><img alt="Вокладка кнігі Enlivenment" loading="lazy" src="images/covers/Enlivenment.png"/></div><h3>Enlivenment</h3><p class="book-author">Андрэас Вебер</p><div aria-label="Файлы кнігі" class="book-links"><a class="pdf-link" href="books/enlivenment/Enlivenment-by.pdf" target="_blank" rel="noopener noreferrer">PDF <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a><span aria-label="Пераклад — EPUB пакуль не дададзены" class="pdf-link pending" title="Спасылка на EPUB будзе дададзена пасля праверкі і публікацыі файла">EPUB <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M12 3v12m-5-5 5 5 5-5"></path><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"></path></svg></span><a class="pdf-link" href="books/enlivenment/Enlivenment-eng.pdf" target="_blank" rel="noopener noreferrer">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></article>
+<article class="book">
+  <div class="cover"><img alt="Вокладка кнігі Enlivenment" loading="lazy" src="images/covers/Enlivenment.png"/></div>
+  <h3>Enlivenment</h3>
+  <p class="book-author">Андрэас Вебер</p>
+  <div class="book-links" aria-label="Файлы кнігі">
+    <a class="pdf-link" href="books/enlivenment/Enlivenment-by.pdf" target="_blank" rel="noopener noreferrer">PDF · БЕ <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+    <a class="pdf-link" href="books/enlivenment/Enlivenment-eng.pdf" target="_blank" rel="noopener noreferrer">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+  </div>
+</article>
+<article class="book" lang="be">
+  <div class="cover"><img alt="Вокладка кнігі Асновы дзяржаўнага кіравання: стварэнне навыкаў і інстытутаў" loading="lazy" src="images/covers/Asnovy.png"/></div>
+  <h3>Асновы дзяржаўнага кіравання: стварэнне навыкаў і інстытутаў</h3>
+  <p class="book-author">Паліна Прысмакава</p>
+  <div class="book-links" aria-label="Файлы кнігі">
+    <a class="pdf-link" href="books/asnovy/Asnovy-kiravannia.pdf" target="_blank" rel="noopener noreferrer">PDF · БЕ <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a>
+  </div>
+</article>
+<article class="book" lang="ru">
+  <div class="cover"><img alt="Обложка книги Свобода и мышление. Эссе о гражданском обществе" loading="lazy" src="images/covers/svoboda-i-myshlenie.png"/></div>
+  <h3>Свобода и мышление. Эссе о гражданском обществе</h3>
+  <p class="book-author">Владимир Мацкевич</p>
+  <div class="book-links" aria-label="Файлы кнігі">
+    <span class="pdf-link pending" aria-label="PDF · РУ — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · РУ <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+</article>
 </div>
 <div class="books hidden" id="waiting">
-<article class="book"><div class="cover"><img alt="Вокладка кнігі Foresight Infused Strategy" loading="lazy" src="images/covers/Foresight-infused-strategy.png"/></div><h3>Foresight Infused Strategy</h3><p class="book-author">Maree Conway</p><div aria-label="Файлы кнігі" class="book-links"><span aria-label="Арыгінал — PDF пакуль не дададзены" class="pdf-link pending" title="Спасылка на PDF будзе дададзена пасля праверкі і публікацыі файла">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article>
-<article class="book"><div class="cover"><img alt="Вокладка кнігі Foresight: An Introduction" loading="lazy" src="images/covers/Foresight-introduction.png"/></div><h3>Foresight: An Introduction</h3><p class="book-author">Maree Conway</p><div aria-label="Файлы кнігі" class="book-links"><span aria-label="Арыгінал — PDF пакуль не дададзены" class="pdf-link pending" title="Спасылка на PDF будзе дададзена пасля праверкі і публікацыі файла">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article>
-<article class="book"><div class="cover"><img alt="Вокладка кнігі Co-Creating Futures" loading="lazy" src="images/covers/Cocreating-futures.png"/></div><h3>Co-Creating Futures</h3><p class="book-author">Kristin Werner &amp; Antje Nestler</p><div aria-label="Файлы кнігі" class="book-links"><span aria-label="Арыгінал — PDF пакуль не дададзены" class="pdf-link pending" title="Спасылка на PDF будзе дададзена пасля праверкі і публікацыі файла">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article>
-<article class="book"><div class="cover"><img alt="Вокладка кнігі Managing Complexity (and Chaos) in Times of Crisis" loading="lazy" src="images/covers/CynefinBasedGuide.png"/></div><h3>Managing Complexity (and Chaos) in Times of Crisis</h3><p class="book-author">Dave Snowden · Alessandro Rancati</p><div aria-label="Файлы кнігі" class="book-links"><span aria-label="Арыгінал — PDF пакуль не дададзены" class="pdf-link pending" title="Спасылка на PDF будзе дададзена пасля праверкі і публікацыі файла">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article><article class="book"><div class="cover"><img alt="Вокладка кнігі The Three Horizons Approach" loading="lazy" src="images/covers/Three-horizons.png"/></div><h3>The Three Horizons Approach</h3><p class="book-author">Trace Gale · Andrew Curry · Sue Robinson · Sahar Hadidimoud</p><div aria-label="Файлы кнігі" class="book-links"><span aria-label="Арыгінал — PDF пакуль не дададзены" class="pdf-link pending" title="Спасылка на PDF будзе дададзена пасля праверкі і публікацыі файла">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article><article class="book"><div class="cover"><img alt="Вокладка кнігі Recipes for Systemic Change" loading="lazy" src="images/covers/Recipes.png"/></div><h3>Recipes for Systemic Change</h3><p class="book-author">Bryan Boyer · Justin W. Cook · Marco Steinberg</p><div aria-label="Файлы кнігі" class="book-links"><span aria-label="Арыгінал — PDF пакуль не дададзены" class="pdf-link pending" title="Спасылка на PDF будзе дададзена пасля праверкі і публікацыі файла">Арыгінал <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article></div>
-<div class="books hidden" id="belarusian-thought"><article class="book" lang="be"><div class="cover"><img alt="Вокладка кнігі Асновы дзяржаўнага кіравання: стварэнне навыкаў і інстытутаў" loading="lazy" src="images/covers/Asnovy.png"/></div><h3 class="thought-title">Асновы дзяржаўнага кіравання: стварэнне навыкаў і інстытутаў</h3><p class="book-author">Паліна Прысмакава</p><p class="thought-language" hidden>In Belarusian</p><div aria-label="Файлы кнігі" class="book-links"><a class="pdf-link" href="books/asnovy/Asnovy-kiravannia.pdf" target="_blank" rel="noopener noreferrer">PDF <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a><a class="pdf-link" href="books/asnovy/Asnovy-kiravannia.epub" target="_blank" rel="noopener noreferrer">EPUB <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="20"><path d="M12 3v12m-5-5 5 5 5-5"></path><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"></path></svg></a></div></article></div>
+<article class="book"><div class="cover"><img alt="Вокладка кнігі Foresight Infused Strategy" loading="lazy" src="images/covers/Foresight-infused-strategy.png"/></div><h3>Foresight Infused Strategy</h3><p class="book-author">Maree Conway</p><div class="book-links" aria-label="Файлы кнігі"><span class="pdf-link pending" aria-label="PDF · EN — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article>
+<article class="book"><div class="cover"><img alt="Вокладка кнігі Foresight: An Introduction" loading="lazy" src="images/covers/Foresight-introduction.png"/></div><h3>Foresight: An Introduction</h3><p class="book-author">Maree Conway</p><div class="book-links" aria-label="Файлы кнігі"><span class="pdf-link pending" aria-label="PDF · EN — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article>
+<article class="book"><div class="cover"><img alt="Вокладка кнігі Co-Creating Futures" loading="lazy" src="images/covers/Cocreating-futures.png"/></div><h3>Co-Creating Futures</h3><p class="book-author">Kristin Werner &amp; Antje Nestler</p><div class="book-links" aria-label="Файлы кнігі"><span class="pdf-link pending" aria-label="PDF · EN — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article>
+<article class="book"><div class="cover"><img alt="Вокладка кнігі Managing Complexity (and Chaos) in Times of Crisis" loading="lazy" src="images/covers/CynefinBasedGuide.png"/></div><h3>Managing Complexity (and Chaos) in Times of Crisis</h3><p class="book-author">Dave Snowden · Alessandro Rancati</p><div class="book-links" aria-label="Файлы кнігі"><span class="pdf-link pending" aria-label="PDF · EN — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article><article class="book"><div class="cover"><img alt="Вокладка кнігі The Three Horizons Approach" loading="lazy" src="images/covers/Three-horizons.png"/></div><h3>The Three Horizons Approach</h3><p class="book-author">Trace Gale · Andrew Curry · Sue Robinson · Sahar Hadidimoud</p><div class="book-links" aria-label="Файлы кнігі"><span class="pdf-link pending" aria-label="PDF · EN — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article><article class="book"><div class="cover"><img alt="Вокладка кнігі Recipes for Systemic Change" loading="lazy" src="images/covers/Recipes.png"/></div><h3>Recipes for Systemic Change</h3><p class="book-author">Bryan Boyer · Justin W. Cook · Marco Steinberg</p><div class="book-links" aria-label="Файлы кнігі"><span class="pdf-link pending" aria-label="PDF · EN — шлях да файла трэба ўдакладніць" title="Шлях да PDF-файла яшчэ не пацверджаны">PDF · EN <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewBox="0 0 24 24" width="20"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span></div></article></div>
 </section>
 </main>
 <script>
@@ -488,25 +918,25 @@ h2{font-size:clamp(48px,5vw,69px);}
 // Text localisation is deliberately scoped to the agreed editorial content.
 const messages={
  be:{nav:['Галоўная','Бібліятэка','Артыкулы на Medium','Звязацца'],menu:'Меню',home:'Галоўная',library:'Бібліятэка',publications:'Публікацыі',
- lead:'Enlivenment — прастора для даследавання ідэй, якія дапамагаюць разумець складаны свет, адкрываць магчымасці для зменаў і асэнсоўваць магчымыя будучыні. У цэнтры ўвагі — мысленне сістэмамі (systems thinking), мысленне праз складанасць (complexity thinking), мысленне будучынямі (futures thinking), філасофія і сумежныя сферы.',
- intro:['Ініцыятыва імкнецца рабіць веды і ідэі з гэтых сфер больш даступнымі для беларускамоўных чытачоў, адкрываць новыя перспектывы, а таксама спрыяць развіццю беларускай мовы як інструмента мыслення і пазнання.','Разам з тым мы хочам адкрываць для сябе і іншых беларускую думку, а таксама асэнсоўваць яе ў кантэксце сусветнай гісторыі ідэй.'],
- origin:['Назва <em>Enlivenment</em> («Ажыўленне») натхнёная аднайменным эсэ нямецкага філосафа Андрэаса Вебера, які бачыць у сучасных крызісах не толькі знешнія, матэрыяльныя, але і ўнутраныя, суб’ектыўныя вымярэнні. На яго думку, мы перажываем глыбейшы крызіс разумення жыцця — «магчыма, мы забыліся, што значыць быць жывымі» — і таму нам варта пераасэнсаваць жыццё і быццё жывым як фундаментальныя катэгорыі нашага мыслення і дзеянняў.','Сугучныя ідэі можна знайсці ў эсэ Ігната Канчэўскага (Абдзіраловіча) «Адвечным шляхам», дзе ён разважаў пра няспынную зменлівасць жыцця — «яно ліецца, як рака, зьмяняецца, як косы сонца ў каплях расы» — і сцвярджаў, што «жыцьцё кіруець формамі, а не наадварот». Патрэбная не мёртвая, застылая, а «ліючаяся форма», свабода і творчасць, каб жыццё магло «зіхацець нялічаным багацьцем фарбаў».'],
+ lead:'Enlivenment — прастора для даследавання ідэй, якія дапамагаюць разумець складаны свет, адкрываць магчымасці для зменаў і асэнсоўваць магчымыя будучыні.',
+ intro:['У цэнтры ўвагі — мысленне сістэмамі (systems thinking), мысленне праз складанасць (complexity thinking) і мысленне будучынямі (futures thinking), а таксама іх сувязі з філасофіяй і іншымі сумежнымі галінамі ведаў. Ініцыятыва імкнецца рабіць веды і ідэі з гэтых сфер больш даступнымі для беларускамоўных чытачоў,','адкрываць новыя перспектывы, а таксама спрыяць развіццю беларускай мовы як інструмента мыслення і пазнання. Разам з тым мы імкнемся адкрываць для сябе і іншых беларускую думку і асэнсоўваць яе ў кантэксце сусветнай гісторыі ідэй.'],
+ origin:['Назва <em>Enlivenment</em> («Ажыўленне») натхнёная аднайменным эсэ нямецкага філосафа Андрэаса Вебера, які бачыць у сучасных крызісах не толькі знешнія, матэрыяльныя, але і ўнутраныя, суб’ектыўныя вымярэнні. На яго думку, мы перажываем глыбейшы крызіс разумення жыцця — «магчыма, мы забыліся, што значыць быць жывымі» — і таму нам варта пераасэнсаваць жыццё і быццё жывым як фундаментальныя катэгорыі мыслення і дзеянняў.','Сугучныя ідэі можна знайсці ў эсэ Ігната Канчэўскага (Абдзіраловіча) «Адвечным шляхам», дзе ён разважаў пра няспынную зменлівасць жыцця — «яно ліецца, як рака, зьмяняецца, як косы сонца ў каплях расы» — і сцвярджаў, што «жыцьцё кіруець формамі, а не наадварот». Патрэбная не мёртвая, застылая, а «ліючаяся форма», свабода і творчасць, каб жыццё магло «зіхацець нялічаным багацьцем фарбаў».'],
  cards:[['Бібліятэка','Арыгінальныя і перакладныя выданні на беларускай мове, даступныя для бясплатнага чытання.','Да бібліятэкі'],['Артыкулы на Medium','Публікацыя на Medium, якая аб’ядноўвае матэрыялы розных аўтараў. Тут таксама з’яўляюцца выбраныя пераклады на беларускую мову.','Чытаць на Medium']],
  libraryLead:'Бібліятэка ідэй і ведаў. Арыгінальныя і перакладныя выданні на беларускай мове, даступныя для бясплатнага чытання.',
- libraryInfo:['Пераклады ствараюцца з дапамогай штучнага інтэлекту і праходзяць рэдактарскую праверку з увагай да дакладнасці перадачы сэнсу, тэрміналогіі і натуральнасці беларускай мовы.','Выданні распаўсюджваюцца на ўмовах ліцэнзій Creative Commons, пазначаных для кожнага з іх.'],
- tabs:['Пераклады','Беларуская думка'],empty:'Выданні беларускіх аўтараў з’явяцца тут пазней.',cover:'Вокладка кнігі',original:'Арыгінал',awaiting:'Чакае перакладу'},
+ libraryInfo:'Пераклады ствараюцца з дапамогай штучнага інтэлекту і праходзяць рэдактарскую праверку з увагай да дакладнасці перадачы сэнсу, тэрміналогіі і натуральнасці беларускай мовы. Выданні распаўсюджваюцца на ўмовах ліцэнзій Creative Commons, пазначаных для кожнага з іх.',
+ tabs:['Пераклады','Беларуская думка'],empty:'Выданні беларускіх аўтараў з’явяцца тут пазней.',cover:'Вокладка кнігі',original:'Арыгінал',awaiting:'Чакаюць перакладу'},
  en:{nav:['Home','Library','Articles on Medium','Contact'],menu:'Menu',home:'Home',library:'Library',publications:'Publications',
- lead:'Enlivenment is a space for exploring ideas that help us understand a complex world, discover possibilities for change, and reflect on possible futures. Its focus is on systems thinking, complexity thinking, futures thinking, philosophy, and related fields.',
- intro:['The initiative aims to make knowledge and ideas from these areas more accessible to Belarusian-speaking readers, open up new perspectives, and contribute to the development of the Belarusian language as a means of thinking and understanding.','At the same time, we want to discover Belarusian thought for ourselves and others, and explore it in the context of the broader history of ideas.'],
+ lead:'Enlivenment is a space for exploring ideas that help us understand a complex world, discover possibilities for change, and make sense of possible futures.',
+ intro:['Its focus is on systems thinking, complexity thinking, and futures thinking, as well as their connections with philosophy and other related fields of knowledge. The initiative aims to make knowledge and ideas from these areas more accessible to Belarusian-speaking readers,','open up new perspectives, contribute to the development of the Belarusian language as a means of thinking and understanding, and discover Belarusian thought for ourselves and others, considering it in the context of the global history of ideas.'],
  origin:['The name <em>Enlivenment</em> is inspired by the essay of the same name by German philosopher Andreas Weber, who sees contemporary crises as having not only external, material dimensions but also internal, subjective ones. In his view, we are experiencing a deeper crisis in our understanding of life — “we might have forgotten what it means to be alive” — and therefore need to rethink life and being alive as fundamental categories of how we think and act.','Similar ideas can be found in Ihnat Kančeŭski’s (Abdzirałovič) essay <em>By the Eternal Path</em>, in which he reflects on the ever-changing nature of life — “it flows like a river, changes like rays of sunlight in drops of dew” — and argues that “life governs forms, not the other way around”. What is needed is not a dead, rigid form, but a “flowing form”, freedom and creativity, so that life can “shimmer with an infinite richness of colours”.'],
  cards:[['Library','Original Belarusian works and translations, freely available to read.','Explore the Library'],['Articles on Medium','Articles exploring systemic design and related fields, including systems thinking, futures thinking, and complexity.','Read on Medium']],
  libraryLead:'A library of ideas and knowledge. Original works and translations in Belarusian, freely available to read.',
- libraryInfo:['Translations are created with the assistance of artificial intelligence and undergo editorial review, with particular attention to accuracy of meaning, consistency of terminology, and natural Belarusian language.','Publications are made available under the Creative Commons licences specified for each edition.'],
+ libraryInfo:'Translations are created with the assistance of artificial intelligence and undergo editorial review, with particular attention to accuracy of meaning, terminology, and the naturalness of the Belarusian language. Publications are made available under the Creative Commons licences specified for each edition.',
  tabs:['Translations','Belarusian Thought'],empty:'Works by Belarusian authors will be added here in the future.',cover:'Book cover:',original:'Original',awaiting:'Awaiting translation'}
 };
 const languageControl=document.createElement('div');
 languageControl.className='language-switch';languageControl.setAttribute('role','group');languageControl.setAttribute('aria-label','Language / Мова');
-languageControl.innerHTML='<button type="button" data-lang="be" aria-pressed="true" aria-label="Беларуская">BY</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false" aria-label="English">ENG</button>';
+languageControl.innerHTML='<button type="button" data-lang="be" aria-pressed="true" aria-label="Беларуская">БЕ</button><span aria-hidden="true">·</span><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>';
 document.querySelector('.topbar').append(languageControl);
 // Move all previously listed forthcoming translations into the Translations tab.
 const translatedBooks=document.getElementById('translated');
@@ -523,7 +953,6 @@ waitingBooks.querySelectorAll('.book').forEach(book=>{
   if(links)book.insertBefore(status,links);
   else book.appendChild(status);
 });
-const thoughtPanel=document.getElementById('belarusian-thought');
 // Planned translations are retained in the source file, but no longer shown as a library category.
 document.getElementById('waiting').hidden=true;
 const navLinks=[...document.querySelectorAll('.topbar .nav a')];
@@ -534,7 +963,7 @@ function setLanguage(lang){
  document.querySelector('.topbar .logo').setAttribute('aria-label','Enlivenment — '+t.home);
  document.querySelector('.topbar .nav').setAttribute('aria-label',lang==='be'?'Глабальная навігацыя':'Main navigation');
  document.querySelector('#home .lead').textContent=t.lead;
- document.querySelectorAll('#home .intro-columns p').forEach((p,i)=>p.textContent=t.intro[i]);
+ document.querySelector('#home .intro-columns p').textContent=t.intro.join(' ');
  document.querySelectorAll('.origin-band-inner p').forEach((p,i)=>p.innerHTML=t.origin[i]);
  document.querySelector('.origin-band').setAttribute('aria-label',lang==='be'?'Паходжанне назвы Enlivenment':'Origins of the name Enlivenment');
  document.querySelector('.publications-section h2').textContent=t.publications;
@@ -545,43 +974,21 @@ function setLanguage(lang){
  });
  document.querySelector('.books-title').textContent=t.library;
  document.querySelector('#books .lead').textContent=t.libraryLead;
- document.querySelectorAll('#books .books-info p').forEach((p,i)=>p.textContent=t.libraryInfo[i]);
- document.querySelectorAll('#books .switch [data-view]').forEach((b,i)=>b.textContent=t.tabs[i]);
- document.querySelector('#books .switch').setAttribute('aria-label',lang==='be'?'Катэгорыя выданняў':'Publication category');
+ document.querySelector('#books .books-info p').textContent=t.libraryInfo;
  document.querySelectorAll('[data-translation-status]').forEach(el=>el.textContent=t.awaiting);
  document.querySelectorAll('.language-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
  document.querySelector('meta[name="description"]').content=t.lead;
  document.querySelectorAll('#translated .book .cover img').forEach(img=>{img.alt=img.alt.replace(/^(Вокладка кнігі|Book cover:)\s*/,t.cover+' ')});
  document.querySelector('#translated .book-author').textContent=lang==='en'?'Andreas Weber':'Андрэас Вебер';
- const thoughtBook=thoughtPanel.querySelector('.book');
- const english=lang==='en';
- thoughtBook.lang=lang;
- thoughtBook.querySelector('.thought-title').textContent=english?'Fundamentals of Public Governance: Building Skills and Institutions':'Асновы дзяржаўнага кіравання: стварэнне навыкаў і інстытутаў';
- thoughtBook.querySelector('.book-author').textContent=english?'Palina Prysmakova':'Паліна Прысмакава';
- thoughtBook.querySelector('.thought-language').hidden=!english;
- thoughtBook.querySelector('img').alt=english?'Book cover: Fundamentals of Public Governance: Building Skills and Institutions':'Вокладка кнігі Асновы дзяржаўнага кіравання: стварэнне навыкаў і інстытутаў';
- document.querySelectorAll('.book-links').forEach(group=>{
-   group.setAttribute('aria-label',lang==='en'?'Book files':'Файлы кнігі');
-   group.querySelectorAll('a.pdf-link').forEach(link=>{
-     if(link.getAttribute('href')==='books/enlivenment/Enlivenment-eng.pdf') link.firstChild.textContent=t.original+' ';
-   });
-   group.querySelectorAll('.pdf-link.pending').forEach(link=>{
-     const label=link.textContent.trim().split(/\s/)[0];
-     const kind=(label==='Арыгінал'||label==='Original')?t.original:label;
-     link.firstChild.textContent=kind+' ';
-     link.setAttribute('aria-label',lang==='en'?kind+' — file not yet available':kind+' — файл пакуль не дададзены');
-     link.title=lang==='en'?'File link will be added after review and publication':'Спасылка будзе дададзена пасля праверкі і публікацыі файла';
-   });
- });
  document.title=(document.getElementById('books').classList.contains('active')?t.library:t.home)+' — Enlivenment';
  try{localStorage.setItem('enlivenment-language',lang)}catch(error){}
 }
 languageControl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 let initialLanguage='be';try{if(localStorage.getItem('enlivenment-language')==='en')initialLanguage='en'}catch(error){}
 setLanguage(initialLanguage);
-function showPage(id){document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));document.querySelectorAll('.nav [data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===id));const t=messages[document.documentElement.dataset.language||'be'];document.title=(id==='books'?t.library:t.home)+' — Enlivenment';window.scrollTo(0,0)}
+function showPage(id){if(id!=='books')id='home';document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));document.querySelectorAll('.nav [data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===id));const t=messages[document.documentElement.dataset.language||'be'];document.title=(id==='books'?t.library:t.home)+' — Enlivenment';window.scrollTo(0,0)}
 document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.dataset.page;showPage(a.dataset.page)}));
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{let v=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});document.getElementById('translated').classList.toggle('hidden',v!=='translated');thoughtPanel.classList.toggle('hidden',v!=='waiting')}));
+
 showPage(location.hash==='#books'?'books':'home');window.addEventListener('hashchange',()=>showPage(location.hash==='#books'?'books':'home'));
 
 // Mobile navigation: accessible toggle and automatic closing after selection.
@@ -597,4 +1004,198 @@ document.querySelector('.topbar .logo').addEventListener('click',closeMobileMenu
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&primaryNav.classList.contains('is-open')){closeMobileMenu();mobileMenuButton.focus();}});
 window.addEventListener('resize',()=>{if(window.innerWidth>800)closeMobileMenu();});
 </script>
+<style id="book-detail-author-cormorant-blue">
+#book-enlivenment .book-detail-author {
+  display:block !important;
+  color:#002FA7 !important;
+  font-family:'Cormorant Garamond',Georgia,serif !important;
+  font-size:32px !important;
+  line-height:1.2 !important;
+  font-weight:500 !important;
+  font-style:italic !important;
+}
+@media (max-width:800px) {
+  #book-enlivenment .book-detail-author { font-size:28px !important; }
+}
+</style>
+
+<style id="book-title-cormorant-regular">
+/* Book title: Cormorant Garamond Italic. */
+#book-enlivenment .book-detail-meta h1 {
+  font-family:'Cormorant Garamond',Georgia,serif !important;
+  font-style:italic !important;
+}
+</style>
+
+
+<style id="requested-reading-typography-and-home-columns">
+/* Reading text in the three book-detail tabs */
+#book-enlivenment .book-essay,
+#book-enlivenment .book-essay p,
+#book-enlivenment .book-essay .publication-data > p,
+#book-enlivenment .book-essay .publication-original p {
+  font-family:'EB Garamond',Georgia,serif !important;
+  font-size:28px !important;
+  font-weight:400 !important;
+  line-height:1.52 !important;
+}
+#book-enlivenment .book-essay p strong {
+  font-weight:400 !important;
+}
+@media(max-width:720px) {
+  #book-enlivenment .book-essay,
+  #book-enlivenment .book-essay p,
+  #book-enlivenment .book-essay .publication-data > p,
+  #book-enlivenment .book-essay .publication-original p {
+    font-size:24px !important;
+    line-height:1.52 !important;
+  }
+}
+
+/* Homepage initiative description: one continuous text, balanced across two columns */
+#home .intro-columns {
+  display:block !important;
+  columns:2;
+  column-gap:clamp(30px,4vw,72px);
+  column-fill:balance;
+}
+#home .intro-columns p {
+  margin:0 !important;
+  break-inside:auto;
+}
+@media(max-width:1000px) {
+  #home .intro-columns { columns:1; }
+}
+</style>
+
+
+<style id="library-description-balanced-columns">
+/* Library description: one continuous text, balanced across two columns. */
+#books .books-info {
+  display:block !important;
+  columns:2;
+  column-gap:clamp(30px,4vw,72px);
+  column-fill:balance;
+}
+#books .books-info p {
+  margin:0 !important;
+  break-inside:auto;
+}
+@media(max-width:1000px) {
+  #books .books-info { columns:1; }
+}
+</style>
+
+
+<style id="book-page-single-open-accordion">
+/* Three editorial sections: one open at a time, with the cover and divider remaining fixed. */
+#book-enlivenment .book-detail-layout {
+  grid-template-areas: "cover meta" "cover essay" !important;
+  grid-template-rows:auto 1fr !important;
+}
+#book-enlivenment .book-essay-section {
+  grid-area:essay !important;
+  margin:38px 0 0 !important;
+  padding-left:clamp(28px,4vw,62px) !important;
+  padding-right:0 !important;
+  max-width:none !important;
+}
+#book-enlivenment .book-accordion-item { margin:0 0 38px; }
+#book-enlivenment .book-accordion-heading {
+  margin:0 0 10px;
+  color:#171717;
+  font:italic 500 clamp(34px,3.2vw,43px)/1.12 'Cormorant Garamond',Georgia,serif;
+}
+#book-enlivenment .book-accordion-expanded { margin-top:18px; }
+#book-enlivenment .book-accordion-expanded[hidden] { display:none !important; }
+#book-enlivenment .book-accordion-expanded .book-essay { font:400 24px/1.58 'EB Garamond',Georgia,serif !important; }
+#book-enlivenment .book-accordion-expanded .book-essay h2 { display:none; }
+#book-enlivenment .book-accordion-toggle {
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:6px;
+  width:max-content;
+  margin:14px 0 0 auto;
+  color:#002FA7;
+  font:500 19px/1.5 'Manrope',system-ui,sans-serif;
+  text-decoration:none;
+}
+#book-enlivenment .book-accordion-toggle:hover { text-decoration:underline; text-underline-offset:4px; }
+#book-enlivenment .book-accordion-toggle svg { width:20px;height:20px;flex:none;transition:transform .2s ease; }
+#book-enlivenment .book-accordion-toggle[aria-expanded="true"] svg { transform:rotate(-90deg); }
+#book-enlivenment .book-accordion-toggle:focus-visible { outline:2px solid #002FA7;outline-offset:4px; }
+#book-enlivenment .book-publication-section .book-essay { font:400 24px/1.58 'EB Garamond',Georgia,serif !important; color:#171717 !important; }
+#book-enlivenment .book-publication-section .book-essay a { color:#002FA7 !important; }
+@media(max-width:800px) {
+  #book-enlivenment .book-detail-layout { grid-template-areas:"meta" "cover" "essay" !important; }
+  #book-enlivenment .book-essay-section { margin:0 !important; padding-left:0 !important; }
+  #book-enlivenment .book-accordion-item { margin-bottom:30px; }
+  #book-enlivenment .book-accordion-heading { font-size:36px; }
+  #book-enlivenment .book-accordion-expanded .book-essay,
+  #book-enlivenment .book-publication-section .book-essay { font-size:22px !important; }
+  #book-enlivenment .book-accordion-toggle { font-size:17px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #book-enlivenment .book-accordion-toggle svg { transition:none; }
+}
+</style>
+<style id="book-cover-column-sticky-fix">
+/* Keep the complete cover rail, including its divider and all links, fixed in the viewport while the reading column scrolls. */
+@media (min-width:801px) {
+  #book-enlivenment .book-detail-cover {
+    position:sticky !important;
+    top:100px !important;
+    align-self:start !important;
+    grid-row:1 / span 2 !important;
+    height:max-content !important;
+    max-height:calc(100vh - 120px);
+    overflow:visible !important;
+    border-right:1px solid #002FA7 !important;
+    z-index:2;
+  }
+}
+@media (max-width:800px) {
+  #book-enlivenment .book-detail-cover {
+    position:static !important;
+    max-height:none !important;
+    border-right:0 !important;
+  }
+}
+</style>
+
+
+<style id="latest-visual-adjustments">
+/* Book page: remove the vertical blue divider without changing the cover layout. */
+#book-enlivenment .book-detail-cover { border-right: 0 !important; }
+/* Homepage publication cards: editorial accent rule on the left, no other borders or shadows. */
+#home .publications-section .pub {
+  border: 0 !important;
+  border-left: 3px solid #002FA7 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: border-left-width 180ms ease, padding-left 180ms ease;
+}
+#home .publications-section .pub:hover {
+  border-left-width: 4px !important;
+  box-shadow: none !important;
+}
+</style>
+
+
+<style id="library-book-card-typography">
+/* Library book cards: Manrope for titles and author names. */
+#books .book h3 {
+  font-family:'Manrope',system-ui,sans-serif !important;
+  font-size:20px !important;
+  font-weight:500 !important;
+  line-height:1.4 !important;
+}
+#books .book .book-author {
+  font-family:'Manrope',system-ui,sans-serif !important;
+  font-size:17px !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+}
+</style>
 </body></html>
