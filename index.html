@@ -113,6 +113,10 @@ body {font-size:24px;}
 #book-enlivenment .publication-original { display:flex; flex-direction:column; gap:8px; }
 #book-enlivenment .publication-original h2 { margin:0; font:700 18px/1.5 'Manrope',system-ui,sans-serif; color:#002FA7; }
 #book-enlivenment .publication-data a { color:#002FA7; }
+
+/* Updated square logo: 40 × 40 px */
+.topbar a.logo{display:flex;align-items:center;width:40px;height:40px;line-height:0;flex:0 0 40px}
+.topbar a.logo svg{width:40px!important;height:40px!important;display:block}
 </style>
 <style>
 /* Enlivenment — agreed final typography and layout */
@@ -659,9 +663,7 @@ h2{font-size:clamp(48px,5vw,69px);}
 }
 </style>
 <style id="homepage-editorial-refinement">
-/* Keep the logo's navigation slot, but leave it visually empty on the homepage. */
-body:has(#home.active) .topbar .logo{visibility:hidden}
-/* The logo remains present on other pages, with a lighter Manrope weight. */
+/* Show the same lettermark in the shared top-left navigation position on every page. */
 .topbar .logo{font-family:'Manrope',system-ui,sans-serif!important;font-weight:600!important}
 #home .intro-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-count:initial;column-gap:clamp(30px,4vw,72px);align-items:start}
 #home .intro-columns p{break-inside:auto}
@@ -852,14 +854,53 @@ body,
 /* Library order: cards flow from left to right, following their DOM order. */
 #translated { direction: ltr; }
 #translated > .book { direction: ltr; }
-</style></head>
+</style>
+<style id="lettermark-header">
+/* Lettermark: align the shared header to the same 1500px content grid as main. */
+.topbar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-left: clamp(25px, 6vw, 100px) !important;
+  padding-right: clamp(25px, 6vw, 100px) !important;
+}
+.topbar .logo {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  margin: 0;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.topbar .logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 720px) {
+  .topbar {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+}
+</style>
+
+</head>
 <body>
-<header class="topbar" role="banner"><a aria-label="Enlivenment — галоўная старонка" class="logo" data-page="home" href="#home">Enlivenment</a><button aria-controls="primary-navigation" aria-expanded="false" class="mobile-menu-toggle" type="button">Меню <span aria-hidden="true" class="menu-chevron"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+<header class="topbar" role="banner"><a aria-label="Enlivenment — галоўная старонка" class="logo" data-page="home" href="#home"><svg style="width:40px;height:40px;display:block;flex:0 0 40px" width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="512" height="512" fill="#002FA7"/>
+<path d="M336.196 55.7757C342.711 43.6472 349.564 30.924 353.601 23.3943C355.073 21.0949 356.299 20.6044 357.496 21.2789C359.367 22.3213 362.374 34.1831 363.601 39.0884C365.134 44.9135 365.748 46.4465 368.067 55.7757L474.475 461.079C475.526 464.958 474.999 468.012 472.893 470.24C471.952 471.413 470.594 472 468.819 472H394.287C392.05 472 390.279 470.653 388.974 467.959L367.65 393.208C365.968 387.311 361.606 385.281 358.395 390.505C355.932 393.806 353.882 396.872 351.012 399.683C343.049 407.483 337.003 412.55 327.15 416.934C316.868 421.49 301.871 422.56 289.878 419.979C277.54 417.397 265.087 407.256 254.124 401.756C243.585 396.513 234.671 392.037 225.162 389.462C215.996 386.966 206.316 386.623 196.721 388.254C189.696 389.462 183.095 391.35 177.187 393.502L144.802 451.968C144.359 452.498 144.513 453.007 145.065 453.344C145.494 453.602 146.108 453.62 146.936 453.62H229.659C231.544 453.62 232.487 454.566 232.487 456.459V469.247C232.487 471.082 231.544 472 229.659 472H38.7423C36.9141 472 36 471.082 36 469.247V454.721C36 452.885 36.9141 451.968 38.7423 451.968H115.502C116.671 451.968 117.528 451.45 118.072 450.417L336.196 55.7757ZM307.412 156.758C275.995 212.802 222.009 308.947 184.034 375.72C181.703 379.583 180.782 381.423 181.703 382.649C182.623 383.876 185.324 382.171 188.196 379.838C198.012 371.867 209.198 361.287 221.023 359.969C238.757 358.736 256.234 366.272 271.658 374.703C286.737 382.956 290.792 386.108 303.068 388.254C316.055 391.353 334.153 390.505 344.582 384.915C350.104 382.462 357.465 377.25 360.165 372.345C361.637 370.334 362.496 367.562 361.453 363.454C343.355 294.718 321.147 215.561 307.412 156.758Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</svg></a><button aria-controls="primary-navigation" aria-expanded="false" class="mobile-menu-toggle" type="button">Меню <span aria-hidden="true" class="menu-chevron"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6"></path></svg></span></button>
 <nav aria-label="Глабальная навігацыя" class="nav" id="primary-navigation"><a class="active" data-page="home" href="#home">Галоўная</a><a data-page="books" href="#books">Бібліятэка</a><a class="external external-arrow" href="https://medium.com/enlivenment" rel="noopener noreferrer" target="_blank">Артыкулы на Medium</a><a class="external contact-link external-arrow" href="https://www.linkedin.com/in/alex-pryshyvalka/" rel="noopener noreferrer" target="_blank">Звязацца</a></nav></header>
 <main>
 <section class="page active" id="home">
-<h1 class="home-title">Enlivenment</h1>
-<p class="lead">Enlivenment — прастора для даследавання ідэй, якія дапамагаюць разумець складаны свет, адкрываць магчымасці для зменаў і асэнсоўваць магчымыя будучыні.</p>
+<div class="home-heading"><h1 class="home-title">Enlivenment</h1></div>
+<p class="lead">Ідэі, якія дапамагаюць разумець складаны свет, адкрываць магчымасці для зменаў і асэнсоўваць магчымыя будучыні.</p>
 <div class="intro-columns">
 <p>У цэнтры ўвагі — мысленне сістэмамі (systems thinking), мысленне праз складанасць (complexity thinking) і мысленне будучынямі (futures thinking), а таксама іх сувязі з філасофіяй і іншымі сумежнымі галінамі ведаў. Ініцыятыва імкнецца рабіць веды і ідэі з гэтых сфер больш даступнымі для беларускамоўных чытачоў, адкрываць новыя перспектывы, а таксама спрыяць развіццю беларускай мовы як інструмента мыслення і пазнання. Разам з тым мы імкнемся адкрываць для сябе і іншых беларускую думку і асэнсоўваць яе ў кантэксце сусветнай гісторыі ідэй.</p>
 </div>
@@ -1167,5 +1208,12 @@ window.addEventListener('resize',()=>{if(window.innerWidth>800)closeMobileMenu()
   font-weight:400 !important;
   line-height:1.5 !important;
 }
+
+/* Homepage identity mark */
+.home-heading{display:flex;align-items:center;gap:18px;margin:0 0 22px;}
+.home-heading>svg{display:block;flex:0 0 auto;width:clamp(38px,4vw,52px);height:clamp(39px,4.1vw,54px);object-fit:contain;}
+.home-heading .home-title{margin:0;color:#002FA7;}
+.home-heading + .lead{margin-top:0;}
+@media(max-width:600px){.home-heading{gap:13px;margin-bottom:18px;}.home-heading>svg{width:36px;height:37px;}}
 </style>
 </body></html>
